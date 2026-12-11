@@ -60,6 +60,134 @@ h2{text-align:center;font-weight:normal;font-size:clamp(2.2rem,5vw,3.5rem);color
 footer{text-align:center;background:#32121f;color:#e9d5d1;padding:35px 20px;font-size:.9rem;line-height:1.8}
 footer span{color:#d6af79}
 @media(max-width:520px){nav{gap:12px}nav a{font-size:.65rem}.memory{padding-left:48px}.memory-card{padding:20px}}
+
+
+/* OPERACIÓN: CÓDIGO 027 */
+#mision-secreta {
+  padding: 65px 20px;
+  background: linear-gradient(145deg, #27131d, #4a1728, #29151e);
+  color: #fff9f2;
+  border-radius: 22px;
+  margin: 35px 0;
+  text-align: center;
+}
+
+#mision-secreta .mission-card {
+  max-width: 620px;
+  margin: 25px auto;
+  padding: 28px 22px;
+  background: rgba(255,249,242,.07);
+  border: 1px solid #c5a36a;
+  border-radius: 18px;
+  box-shadow: 0 12px 35px #0004;
+}
+
+#mision-secreta .classified {
+  color: #c5a36a;
+  letter-spacing: 4px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+#mision-secreta h2,
+#mision-secreta h3 {
+  color: #f4e5e4;
+}
+
+#mision-secreta .mission-text {
+  color: #e7d4d4;
+  line-height: 1.7;
+}
+
+#mision-secreta .mission-input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 20px 0 12px;
+  padding: 14px;
+  border: 1px solid #c5a36a;
+  border-radius: 10px;
+  background: #fff9f2;
+  color: #39252b;
+  text-align: center;
+  font-size: 17px;
+  letter-spacing: 2px;
+}
+
+#mision-secreta .mission-btn {
+  border: none;
+  border-radius: 10px;
+  padding: 13px 22px;
+  margin: 5px;
+  background: #c5a36a;
+  color: #29151e;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .25s;
+}
+
+#mision-secreta .mission-btn:hover {
+  transform: translateY(-2px);
+  background: #e0c58f;
+}
+
+#mision-secreta .hint-btn {
+  background: transparent;
+  border: 1px solid #c5a36a;
+  color: #f4e5e4;
+}
+
+#mision-secreta .mission-feedback {
+  min-height: 28px;
+  margin-top: 15px;
+  color: #e9c994;
+  font-weight: bold;
+}
+
+#mision-secreta .mission-progress {
+  height: 8px;
+  background: #ffffff25;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 20px 0;
+}
+
+#mision-secreta .mission-progress span {
+  display: block;
+  width: 0%;
+  height: 100%;
+  background: #c5a36a;
+  transition: width .4s;
+}
+
+#mision-secreta .mission-hidden {
+  display: none;
+}
+
+#mision-secreta .mission-reward {
+  padding: 25px 15px;
+  border: 1px solid #c5a36a;
+  border-radius: 15px;
+  background: #fff9f20d;
+  animation: missionAppear .8s ease;
+}
+
+#mision-secreta .mission-score {
+  color: #c5a36a;
+  font-size: 13px;
+}
+
+@keyframes missionAppear {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+#mision-secreta .mission-confetti {
+  font-size: 28px;
+  letter-spacing: 7px;
+  animation: missionAppear 1s ease;
+}
+
 </style>
 </head>
 <body>
@@ -169,6 +297,134 @@ footer span{color:#d6af79}
   </div>
 </section>
 
+<section id="mision-secreta">
+
+  <div class="classified">
+    ARCHIVO CONFIDENCIAL · 027
+  </div>
+
+  <h2>OPERACIÓN: CÓDIGO 027</h2>
+
+  <p class="mission-text">
+    Agente Lau, tenemos un expediente pendiente.
+    Hay cuatro pruebas que debes superar.
+    No confíes en las apariencias.
+    Cada respuesta te acercará al secreto final.
+  </p>
+
+  <div class="mission-card">
+
+    <div class="mission-score">
+      PUNTUACIÓN: <span id="missionPoints">0</span>
+    </div>
+
+    <div class="mission-progress">
+      <span id="missionBar"></span>
+    </div>
+
+    <p id="missionLevel" class="classified">
+      FASE 01 / 04
+    </p>
+
+    <h3 id="missionTitle">El mensaje cifrado</h3>
+
+    <p id="missionQuestion" class="mission-text">
+      MBV
+      <br><br>
+      Cada letra ha sido desplazada una posición
+      hacia adelante en el alfabeto.
+      Retrocede una posición para descubrir
+      el mensaje original.
+    </p>
+
+    <input
+      id="missionAnswer"
+      class="mission-input"
+      type="text"
+      placeholder="Escribe tu respuesta"
+      autocomplete="off"
+    >
+
+    <button
+      class="mission-btn"
+      onclick="checkMissionAnswer()">
+      COMPROBAR
+    </button>
+
+    <button
+      class="mission-btn hint-btn"
+      onclick="showMissionHint()">
+      NECESITO UNA PISTA
+    </button>
+
+    <p id="missionFeedback" class="mission-feedback"></p>
+
+    <p id="missionHint" class="mission-text mission-hidden"></p>
+
+  </div>
+
+  <div id="missionReward" class="mission-hidden">
+
+    <div class="mission-reward">
+
+      <div class="mission-confetti">✦ ✧ ✦</div>
+
+      <p class="classified">EXPEDIENTE COMPLETADO</p>
+
+      <h2>¡MISIÓN CUMPLIDA, MI REY!</h2>
+
+      <p class="mission-text">
+        Has superado todas las pruebas.
+        Pero el verdadero premio no estaba
+        escondido en el expediente.
+      </p>
+
+      <button
+        class="mission-btn"
+        onclick="openMissionScene()">
+        DESCUBRIR RECOMPENSA
+      </button>
+
+      <div id="missionScene" class="mission-hidden">
+
+        <h3>Una pequeña sorpresa para ti ❤️</h3>
+
+        <p class="mission-text">
+          Entre tantos caminos, países y kilómetros,
+          hay algo que tengo muy claro:
+          todavía nos quedan muchas experiencias
+          por imaginar y momentos por construir.
+        </p>
+
+        <button
+          class="mission-btn"
+          onclick="openMissionFinal()">
+          ABRIR EL ÚLTIMO SECRETO
+        </button>
+
+        <div id="missionFinal" class="mission-hidden">
+          <h3>Para mi Lau ❤️</h3>
+
+          <p class="mission-text">
+            Esta página tiene recuerdos, canciones
+            y palabras que preparé para ti.
+            Pero hay algo que no cabe en una pantalla:
+            todas esas cosas que todavía quiero
+            compartir contigo.
+          </p>
+
+          <p class="classified">
+            FIN DEL EXPEDIENTE · 027
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
 <footer>
   Hecho con cariño, desde <span>México</span> hasta <span>Argentina</span>.<br>
   Para mi rey, mi Lau. ♡
@@ -181,5 +437,202 @@ button.addEventListener('click',()=>{
   button.textContent=opened?'Cerrar sorpresa':'Abrir mi sorpresa ♡';
 });
 </script>
+
+<script>
+
+const missionStages = [
+  {
+    title: "El mensaje cifrado",
+    question: `MBV
+
+Cada letra fue desplazada una posición
+hacia adelante en el alfabeto.
+Retrocede una posición para descubrir
+el mensaje original.`,
+    answer: "LAU",
+    hint: "Piensa en el nombre del agente al que está dirigido este expediente.",
+    success: "Primer código descifrado. Buen comienzo, agente."
+  },
+  {
+    title: "El orden perdido",
+    question: `Cuatro elementos forman este portal.
+
+Recuerdos
+Música
+Carta
+Sorpresa
+
+Escribe sus iniciales en el orden
+en que aparecen en la página.`,
+    answer: "RMCS",
+    hint: "No tienes que inventar un orden. Observa la estructura del portal.",
+    success: "Orden reconstruido. Seguimos."
+  },
+  {
+    title: "El dato oculto",
+    question: `Una fecha importante está escondida
+en este expediente.
+
+¿Cuál es el día y el mes del cumpleaños
+del agente Lau?
+
+Escribe cuatro números, sin espacios.`,
+    answer: "2707",
+    hint: "Julio es el séptimo mes del año.",
+    success: "Fecha identificada. Ya casi llegas."
+  },
+  {
+    title: "La última contraseña",
+    question: `Has conseguido tres claves.
+
+Combínalas en el orden en que las descubriste:
+nombre + iniciales del portal + fecha.
+
+Escribe todo junto, sin espacios ni guiones.`,
+    answer: "LAURMCS2707",
+    hint: "Revisa tus tres respuestas anteriores y únelas.",
+    success: "Contraseña aceptada. Expediente desbloqueado."
+  }
+];
+
+let missionCurrent = 0;
+let missionPoints = 0;
+let missionErrors = 0;
+let missionUsedHint = false;
+let missionLocked = false;
+
+function normalizeMission(value) {
+  return value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-zA-Z0-9]/g, "")
+    .toUpperCase();
+}
+
+function updateMissionDisplay() {
+  const stage = missionStages[missionCurrent];
+
+  document.getElementById("missionLevel").textContent =
+    `FASE 0${missionCurrent + 1} / 04`;
+
+  document.getElementById("missionTitle").textContent =
+    stage.title;
+
+  document.getElementById("missionQuestion").textContent =
+    stage.question;
+
+  document.getElementById("missionAnswer").value = "";
+
+  document.getElementById("missionFeedback").textContent = "";
+
+  document.getElementById("missionHint").textContent = "";
+
+  document.getElementById("missionHint").classList.add("mission-hidden");
+
+  document.getElementById("missionPoints").textContent =
+    missionPoints;
+
+  document.getElementById("missionBar").style.width =
+    `${missionCurrent * 25}%`;
+
+  missionErrors = 0;
+  missionLocked = false;
+  missionUsedHint = false;
+
+  document.getElementById("missionAnswer").focus();
+}
+
+function checkMissionAnswer() {
+if (missionLocked) return;
+  const input = document.getElementById("missionAnswer");
+  const feedback = document.getElementById("missionFeedback");
+
+  const answer = normalizeMission(input.value);
+  const correct = missionStages[missionCurrent].answer;
+
+  if (!answer) {
+    feedback.textContent = "Introduce una respuesta, agente.";
+    return;
+  }
+
+  if (answer === correct) {
+missionLocked = true;
+    if (!missionUsedHint) {
+      missionPoints += 100;
+    } else {
+      missionPoints += 50;
+    }
+
+    feedback.textContent =
+      missionStages[missionCurrent].success;
+
+    document.getElementById("missionPoints").textContent =
+      missionPoints;
+
+    document.getElementById("missionBar").style.width =
+      `${(missionCurrent + 1) * 25}%`;
+
+    missionCurrent++;
+
+    if (missionCurrent === missionStages.length) {
+      setTimeout(finishMission, 900);
+    } else {
+      setTimeout(updateMissionDisplay, 1000);
+    }
+
+  } else {
+    missionErrors++;
+
+    feedback.textContent =
+      "Código incorrecto. Revisa las pistas y vuelve a intentarlo.";
+
+    if (missionErrors >= 2) {
+      showMissionHint();
+    }
+  }
+}
+
+function showMissionHint() {
+  const hint = document.getElementById("missionHint");
+
+  hint.textContent =
+    "PISTA: " + missionStages[missionCurrent].hint;
+
+  hint.classList.remove("mission-hidden");
+
+  missionUsedHint = true;
+}
+
+function finishMission() {
+  document.querySelector("#mision-secreta .mission-card")
+    .classList.add("mission-hidden");
+
+  document.getElementById("missionReward")
+    .classList.remove("mission-hidden");
+
+  document.getElementById("missionBar").style.width = "100%";
+}
+
+function openMissionScene() {
+  document.getElementById("missionScene")
+    .classList.remove("mission-hidden");
+}
+
+function openMissionFinal() {
+  document.getElementById("missionFinal")
+    .classList.remove("mission-hidden");
+}
+
+// Permite responder también pulsando ENTER.
+document.getElementById("missionAnswer")
+  .addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+      checkMissionAnswer();
+    }
+  });
+
+updateMissionDisplay();
+</script>
+
 </body>
 </html>
